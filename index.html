@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECE 202 Logic Design · Video Study Route</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e2db;
+    --accent:#2457d6; --accent-soft:#e8eefc; --done:#1f9d55; --done-soft:#e6f6ec; --warn:#b54708; --warn-soft:#fef3e7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14171f; --card:#1c212c; --ink:#e8eaf0; --muted:#98a2b3; --line:#2c3342;
+      --accent:#7aa2ff; --accent-soft:#22304f; --done:#4cc38a; --done-soft:#17352a; --warn:#f5a35c; --warn-soft:#3a2a1a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+  header h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  header p{margin:0;color:var(--muted)}
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;margin:18px 0 8px;border-bottom:1px solid var(--line)}
+  .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--done);transition:width .3s}
+  .ptext{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:6px}
+  .ptext button{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+  .legend{font-size:14px;color:var(--muted);margin:10px 0 0}
+  section.lec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin:18px 0}
+  .lec h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{font-size:13px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px}
+  .lec .topics{margin:6px 0 10px;color:var(--muted);font-size:15.5px}
+  .vid{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+  .vid input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--done);cursor:pointer}
+  .vid.done .title{text-decoration:line-through;color:var(--muted)}
+  .covers{font-weight:650;font-size:16.5px}
+  .title{display:block;color:var(--accent);text-decoration:none;font-size:15.5px;margin-top:2px}
+  .title:hover{text-decoration:underline}
+  .meta{font-size:14px;color:var(--muted);margin-top:3px}
+  .time{display:inline-block;font-size:13.5px;font-weight:600;background:var(--done-soft);color:var(--done);padding:2px 8px;border-radius:8px;margin-top:6px}
+  .lang{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+  .ar{background:var(--accent-soft);color:var(--accent)} .en{background:var(--warn-soft);color:var(--warn)}
+  .note{font-size:14.5px;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;margin:4px 0 12px}
+  footer{color:var(--muted);font-size:14px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ECE 202 · Logic Design<br>Video Study Route 🎬</h1>
+    <p>Lectures 2 → 9. The few videos you need, mostly in Egyptian Arabic. Each one is matched to what the slides say. Tick a video when you finish it.</p>
+  </header>
+
+  <div class="progress">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="ptext"><span id="count">0 / 0 done</span><button id="reset" type="button">Reset ticks</button></div>
+  </div>
+  <p class="legend"><span class="lang ar">AR</span> Egyptian Arabic &nbsp; <span class="lang en">EN</span> English (used only where no good Arabic video exists) &nbsp; 🟢 = which part of the video to watch</p>
+
+  <main id="list"></main>
+
+  <footer>Made for ECE 202 (Fall 2026). Your ticks are saved in this browser only.</footer>
+</div>
+
+<script>
+const Y = id => 'https://www.youtube.com/watch?v=' + id;
+const LECS = [
+  { n:'Lecture 2', tag:'Ch 1 · 1.1–1.4', topics:'Digital vs analog, number bases (binary, octal, hex), converting between bases including fractions, binary add / subtract / multiply.',
+    vids:[
+      {id:'cglntvDK_ck', t:0, covers:'All of Lecture 2: number systems, conversions, binary arithmetic', title:'Logic Design | Number Systems', ch:'Mohamed Maher | محمد ماهر', len:'51:22', lang:'ar', watch:'Watch 0:00 → 34:00 (stop when he starts "subtraction in any base")'}
+    ]},
+  { n:'Lecture 3', tag:'Ch 1 · 1.5–1.7', topics:'(r−1)\'s and r\'s complements, subtraction using complements, signed binary numbers, BCD, BCD addition, other decimal codes (2421, Excess-3).',
+    vids:[
+      {id:'cglntvDK_ck', t:2040, covers:'Complements, subtraction with complements, signed numbers, BCD / Excess-3 / 2421', title:'Logic Design | Number Systems (second half)', ch:'Mohamed Maher | محمد ماهر', len:'51:22', lang:'ar', watch:'Watch 34:00 → end'},
+      {id:'yPu57aSj9kA', t:0, covers:'BCD addition (the "+6 correction" rule)', title:'BCD Addition', ch:'Neso Academy', len:'13:37', lang:'en', watch:'Watch the whole video'}
+    ],
+    note:'The 8 4 −2 −1 code isn\'t in either video. Read that column of Table 1.5 from the slides.'},
+  { n:'Lecture 4.1', tag:'Ch 1 · 1.7–1.9', topics:'ASCII code, parity bit (even / odd) for error detection, binary logic: AND, OR, NOT, truth tables, gate symbols, multi-input gates.',
+    vids:[
+      {id:'R9ULUcIWC5Q', t:0, covers:'ASCII code + parity bit (error detection)', title:'Digital Logic | Binary codes (ASCII, Gray, BCD)', ch:'ElCoM HU', len:'18:33', lang:'ar', watch:'Watch 0:00 → 4:00 (ASCII and parity only)'},
+      {id:'-4fEva_E24c', t:0, covers:'Logic gates and their truth tables, 2-input and 3-input', title:'All Logic gates | شرح جميع الدوائر المنطقية في 5 دقائق', ch:'تراب الماث', len:'5:38', lang:'ar', watch:'Watch the whole video'}
+    ]},
+  { n:'Lectures 4.2 + 5', tag:'Ch 2 · Boolean algebra', topics:'Postulates, duality, theorems and their proofs, absorption, DeMorgan, consensus, operator precedence, Boolean functions, algebraic simplification.',
+    vids:[
+      {id:'2QkBCYe15bg', t:112, covers:'Postulates, theorems, DeMorgan, absorption, duality, precedence, simplification, functions to gates', title:'Boolean Algebra | شرح الجبر البوليني', ch:'Simplify AI', len:'40:05', lang:'ar', watch:'Start 1:52 · De Morgan 8:53 · absorption 10:33 · duality 11:32 · examples 13:13'},
+      {id:'En5leveYwJk', t:56, covers:'Consensus theorem (xy + x\'z + yz = xy + x\'z)', title:'Consensus (Redundancy) theorem', ch:'Mohamed Samy', len:'29:01', lang:'ar', watch:'Watch 0:56 → 13:00'}
+    ],
+    note:'The line-by-line proofs from Huntington\'s postulates (x+x = x, x+1 = 1) are only in the slides.'},
+  { n:'Lecture 6', tag:'Ch 2 · 2.5–2.6', topics:'Complement of a function, minterms and maxterms, sum of minterms (Σ), product of maxterms (Π), converting between canonical forms.',
+    vids:[
+      {id:'QdN_u_XaUfs', t:54, covers:'Minterms, maxterms, Σ and Π notation, converting between forms', title:'Canonical and Standard Forms (SOP, POS)', ch:'Simplify AI', len:'26:19', lang:'ar', watch:'Start 0:54 · Σ notation 10:51 · maxterms 15:00'},
+      {id:'g11CmyThjc0', t:307, covers:'Expanding an expression into minterms (Example 2.4 style)', title:'The Standard Sum of Products (SOP) Form', ch:'Mohamed Samy', len:'15:27', lang:'ar', watch:'Watch from 5:07 to the end'}
+    ]},
+  { n:'Lecture 7.1', tag:'Ch 2 · 2.7–2.9', topics:'Standard forms (SOP, POS), two-level implementation, the 16 functions, NAND / NOR / XOR / XNOR, multi-input and cascaded gates, ICs and logic families.',
+    vids:[
+      {id:'HblWFsJ6bWw', t:0, covers:'NAND and NOR gates, 3-input and cascaded gates', title:'Logic gates (NAND, NOR) 2', ch:'Mohamed Samy', len:'31:46', lang:'ar', watch:'Whole video · 3-input and cascaded gates at 21:43'},
+      {id:'4BKN-4WtlI0', t:0, covers:'XOR and XNOR gates', title:'Logic gates (XOR, XNOR) 1', ch:'Mohamed Samy', len:'13:53', lang:'ar', watch:'Watch the whole video'},
+      {id:'juceV2jM8e0', t:0, covers:'Fan-out, power, propagation delay, noise margin', title:'Characteristics of Logic Families', ch:'تراب الماث', len:'5:33', lang:'ar', watch:'Watch the whole video'}
+    ],
+    note:'The table of 16 functions, SSI/MSI/LSI/VLSI and the list of logic families (TTL, ECL, CMOS…) are short definition slides. Read them from the slides.'},
+  { n:'Lecture 7.2', tag:'Ch 3 · 3.1–3.2', topics:'What gate-level minimization is, the K-map idea, the 2-variable map.',
+    vids:[
+      {id:'-2L5Y_NtutQ', t:0, covers:'What a K-map is and why we use it, plus the 2-variable map', title:'Karnaugh Map 1', ch:'Mohamed Samy', len:'33:59', lang:'ar', watch:'Watch 0:00 → 13:00 (2-variable map at 10:22)'}
+    ]},
+  { n:'Lecture 8', tag:'Ch 3 · 3.2–3.6', topics:'Grouping rules, 3-variable and 4-variable K-maps, product-of-sums simplification, don\'t-care conditions.',
+    vids:[
+      {id:'s3qFPqOgpZU', t:14, covers:'Grouping rules, 3-variable and 4-variable K-maps', title:'Karnough map شرح عربي كامل | خارطة كارنوف', ch:'تراب الماث', len:'65:14', lang:'ar', watch:'Watch 0:14 → 31:42 · 3 variables at 9:43 · 4 variables at 24:02 (skip 5 and 6 variables)'},
+      {id:'zWnesGrW3b4', t:6, covers:'Don\'t-care conditions, SOP and POS (grouping the 0s)', title:'Don\'t Care in Karnough Map', ch:'تراب الماث', len:'24:19', lang:'ar', watch:'Whole video · SOP example 6:09 · POS example 10:14'}
+    ]},
+  { n:'Lecture 9', tag:'Ch 4 · Combinational logic', topics:'Combinational circuits, analysis (Boolean-expression and truth-table approaches), design procedure, BCD-to-Excess-3 converter, half adder, full adder.',
+    vids:[
+      {id:'d_bWDCrMoq8', t:0, covers:'Analysis: circuit → Boolean expression and truth table', title:'Digital Logic | Analyze of combinational circuits', ch:'ElCoM HU', len:'13:38', lang:'ar', watch:'Watch the whole video'},
+      {id:'cXGvzbLg62Q', t:0, covers:'Design procedure: problem → truth table → K-maps → circuit', title:'Digital Logic | Design of combinational circuits', ch:'ElCoM HU', len:'12:07', lang:'ar', watch:'Watch the whole video (his example is binary-to-Gray, with the same steps as BCD-to-Excess-3)'},
+      {id:'AT6cbTrs2Cg', t:8, covers:'Half adder and full adder', title:'Half adder and Full adder | في 5 دقائق', ch:'تراب الماث', len:'4:46', lang:'ar', watch:'Half adder 0:08 · full adder 2:14'}
+    ],
+    note:'The BCD-to-Excess-3 K-maps (w = A + BC + BD, x = B\'C + B\'D + BC\'D\', y = CD + C\'D\', z = D\') are worked in the slides. Do them yourself after the design video.'}
+];
+
+const KEY='ece202-route-v1';
+let state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const list=document.getElementById('list'); let total=0;
+LECS.forEach((L,li)=>{
+  const sec=document.createElement('section'); sec.className='lec';
+  let h=`<h2>${esc(L.n)} <span class="tag">${esc(L.tag)}</span></h2><div class="topics">${esc(L.topics)}</div>`;
+  L.vids.forEach((v,vi)=>{
+    const key=li+'-'+vi; total++;
+    const url=Y(v.id)+(v.t?'&t='+v.t+'s':'');
+    h+=`<div class="vid" data-key="${key}"><input type="checkbox" aria-label="Mark done" ${state[key]?'checked':''}>
+      <div><div class="covers">${esc(v.covers)}</div>
+      <a class="title" href="${url}" target="_blank" rel="noopener" ${v.lang==='ar'?'dir="auto"':''}>▶ ${esc(v.title)}</a>
+      <div class="meta">${esc(v.ch)} · ${esc(v.len)}<span class="lang ${v.lang}">${v.lang.toUpperCase()}</span></div>
+      <span class="time">🟢 ${esc(v.watch)}</span></div></div>`;
+  });
+  if(L.note) h+=`<div class="note">📌 ${esc(L.note)}</div>`;
+  sec.innerHTML=h; list.appendChild(sec);
+});
+function refresh(){
+  let d=0; document.querySelectorAll('.vid').forEach(el=>{ const on=!!state[el.dataset.key]; el.classList.toggle('done',on); if(on)d++; });
+  document.getElementById('fill').style.width=(100*d/total)+'%';
+  document.getElementById('count').textContent=`${d} / ${total} videos done`+(d===total?' 🎉':'');
+}
+list.addEventListener('change',e=>{ const row=e.target.closest('.vid'); if(!row) return; state[row.dataset.key]=e.target.checked; save(); refresh(); });
+document.getElementById('reset').onclick=()=>{ if(!confirm('Clear all ticks?')) return; state={}; save(); document.querySelectorAll('.vid input').forEach(i=>i.checked=false); refresh(); };
+refresh();
+</script>
+</body>
+</html>
